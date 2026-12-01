@@ -11,10 +11,10 @@ def get_page(orders, page, size):
     # đơn mới nhất đứng trước. Trang không tồn tại thì trả về list rỗng.
     if page <= 0:
         return []
-    newest_first = orders[::-1]
+    orders.sort(reverse = True)
     start = (page-1) * size
 
-    return newest_first[start:start + size]
+    return orders[start:start + size]
 
 
 if __name__ == "__main__":
